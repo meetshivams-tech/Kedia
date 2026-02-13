@@ -1,0 +1,1 @@
+// This file is unused. The application logic is contained within index.html using Alpine.js.

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kedia Interiors | Luxury Interior Design Delhi</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#4F47E6',
+              secondary: '#E6DFD7',
+              dark: '#1C1C1C',
+              light: '#F8F6F3',
+              'deep-brown': '#5B3E2B',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 1s ease-out forwards',
+              'slow-zoom': 'slowZoom 20s linear infinite alternate',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slowZoom: {
+                '0%': { transform: 'scale(1)' },
+                '100%': { transform: 'scale(1.1)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #F8F6F3;
+        color: #1C1C1C;
+        -webkit-font-smoothing: antialiased;
+      }
+      [x-cloak] { display: none !important; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.564.0"
+  }
+}
+</script>
+</head>
+<body x-data="app()" x-init="initApp()" class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300" 
+         :class="{ 'bg-white shadow-md py-2': isScrolled, 'bg-transparent py-4': !isScrolled }">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+          <a href="#" @click.prevent="navigateTo('/')" class="flex items-center">
+            <span class="text-2xl font-serif font-bold tracking-tight" :class="isScrolled ? 'text-dark' : 'text-dark lg:text-white lg:mix-blend-difference'">
+              KEDIA INTERIORS
+            </span>
+          </a>
+
+          <!-- Desktop Nav -->
+          <div class="hidden lg:flex items-center space-x-8">
+            <template x-for="link in navLinks" :key="link.path">
+              <a href="#" 
+                 @click.prevent="navigateTo(link.path)"
+                 class="text-sm font-medium tracking-wide transition-colors"
+                 :class="currentPath === link.path ? 'text-primary' : (isScrolled ? 'text-dark hover:text-primary' : 'text-gray-200 hover:text-white mix-blend-difference')"
+                 x-text="link.name.toUpperCase()">
+              </a>
+            </template>
+          </div>
+
+          <div class="hidden lg:flex items-center space-x-4">
+             <a href="tel:09899831338" class="flex items-center font-medium transition-colors"
+                :class="isScrolled ? 'text-dark hover:text-primary' : 'text-gray-200 hover:text-white mix-blend-difference'">
+               <i data-lucide="phone" class="w-4 h-4 mr-2"></i>
+               <span class="hidden xl:inline">098998 31338</span>
+             </a>
+             <button @click="navigateTo('/contact')" 
+                     class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-colors duration-200 focus:outline-none bg-primary text-white hover:bg-opacity-90 shadow-none rounded-none">
+               <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+               Book Consultation
+             </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="lg:hidden flex items-center">
+            <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="text-dark hover:text-primary focus:outline-none">
+              <i x-show="!isMobileMenuOpen" data-lucide="menu" class="w-7 h-7" :class="isScrolled ? 'text-dark' : 'text-white mix-blend-difference'"></i>
+              <i x-show="isMobileMenuOpen" x-cloak data-lucide="x" class="w-7 h-7" :class="isScrolled ? 'text-dark' : 'text-white mix-blend-difference'"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div x-show="isMobileMenuOpen" x-transition.opacity x-cloak class="lg:hidden bg-white absolute top-full left-0 w-full shadow-lg border-t border-gray-100">
+        <div class="px-4 pt-2 pb-6 space-y-2">
+          <template x-for="link in navLinks" :key="link.path">
+            <a href="#" 
+               @click.prevent="navigateTo(link.path)"
+               class="block px-3 py-3 text-base font-medium border-b border-gray-50"
+               :class="currentPath === link.path ? 'text-primary' : 'text-dark'"
+               x-text="link.name">
+            </a>
+          </template>
+          <div class="pt-4 space-y-3">
+            <a href="tel:09899831338" class="flex items-center justify-center w-full px-4 py-2 text-dark font-medium border border-gray-200">
+              <i data-lucide="phone" class="w-4 h-4 mr-2"></i>
+              Call Now
+            </a>
+            <button @click="navigateTo('/contact')" class="w-full inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-colors duration-200 bg-primary text-white hover:bg-opacity-90">
+              Book Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+      
+      <!-- HOME VIEW -->
+      <div x-show="currentPath === '/'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+        <!-- Hero -->
+        <div class="relative h-screen w-full overflow-hidden bg-gray-900">
+          <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105 animate-slow-zoom"
+               style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop'); filter: brightness(0.6);">
+          </div>
+          <div class="relative z-10 h-full flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl animate-fade-in-up">
+              <div class="flex items-center space-x-2 text-primary mb-6">
+                <template x-for="i in 5">
+                   <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </template>
+                <span class="text-white text-sm font-medium tracking-wide ml-2">4.9 Google Rating</span>
+              </div>
+              <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
+                Creating Timeless <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-white">
+                  Spaces in Delhi
+                </span>
+              </h1>
+              <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-xl font-light leading-relaxed">
+                Luxury Residential & Commercial Interiors tailored to your lifestyle and budget. Experience craftsmanship that speaks for itself.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button @click="navigateTo('/contact')" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-medium bg-primary text-white hover:bg-opacity-90 rounded-none transition-colors">
+                  Book Free Consultation
+                </button>
+                <button @click="navigateTo('/portfolio')" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-medium border border-white text-white hover:bg-white hover:text-dark rounded-none transition-colors">
+                  View Portfolio
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Section -->
+        <section class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                  <div class="aspect-[4/5] bg-gray-200 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop" alt="Elegant Interior" class="w-full h-full object-cover">
+                  </div>
+                  <div class="absolute -bottom-8 -right-8 bg-secondary p-8 hidden md:block max-w-xs">
+                    <p class="text-dark font-serif text-3xl font-bold mb-1">100+</p>
+                    <p class="text-dark text-sm tracking-wide uppercase">Projects Delivered Successfully</p>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-primary font-bold tracking-widest uppercase text-xs mb-2 block">About Us</span>
+                  <h2 class="text-4xl lg:text-5xl font-serif text-dark mb-8 leading-tight">Redefining Spaces with Elegance & Utility</h2>
+                  <div class="space-y-6 text-gray-600 font-light mb-10">
+                    <p>At Kedia Interiors, we believe your space should be a reflection of who you are. Based in Rohini, Delhi, we specialize in creating luxury residential and commercial interiors that are as functional as they are beautiful.</p>
+                    <p>Unlike others, we own our manufacturing unit, ensuring every piece of furniture is crafted to perfection with complete transparency on materials and budget.</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-6 mb-10">
+                    <div class="flex items-start">
+                       <div class="bg-light p-2 mr-4 text-primary"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                       <div>
+                         <h4 class="font-bold text-dark text-sm">In-House Production</h4>
+                         <p class="text-xs text-gray-500 mt-1">Quality control guaranteed</p>
+                       </div>
+                    </div>
+                    <div class="flex items-start">
+                       <div class="bg-light p-2 mr-4 text-primary"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                       <div>
+                         <h4 class="font-bold text-dark text-sm">Transparent Pricing</h4>
+                         <p class="text-xs text-gray-500 mt-1">No hidden costs</p>
+                       </div>
+                    </div>
+                  </div>
+                  <button @click="navigateTo('/about')" class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium bg-primary text-white hover:bg-opacity-90 rounded-none">More About Us</button>
+                </div>
+              </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-20 bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-serif text-dark mb-4">Our Expertise</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">Comprehensive interior design solutions customized for every requirement.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <template x-for="service in homeServices" :key="service.title">
+                    <div class="bg-white p-8 border border-transparent hover:border-secondary transition-all duration-300 group cursor-pointer h-full flex flex-col items-start justify-between" @click="navigateTo('/services')">
+                        <div class="mb-6 text-dark group-hover:text-primary transition-colors">
+                            <i :data-lucide="service.icon" class="w-8 h-8" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                          <h3 class="text-xl font-serif font-semibold mb-2 text-dark" x-text="service.title"></h3>
+                          <p class="text-sm text-gray-500 mb-4">Customized design solutions delivered with precision.</p>
+                          <span class="text-xs font-bold text-primary tracking-widest uppercase flex items-center group-hover:translate-x-2 transition-transform">
+                            Explore <i data-lucide="arrow-right" class="w-3 h-3 ml-2"></i>
+                          </span>
+                        </div>
+                    </div>
+                </template>
+              </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-between items-end">
+              <div>
+                <span class="text-primary font-bold tracking-widest uppercase text-xs mb-2 block">Portfolio</span>
+                <h2 class="text-4xl font-serif text-dark">Selected Works</h2>
+              </div>
+              <button @click="navigateTo('/portfolio')" class="hidden md:inline-flex items-center text-dark hover:text-primary transition-colors font-medium">
+                View All Projects <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <template x-for="project in featuredProjects" :key="project.title">
+                    <div class="group relative overflow-hidden cursor-pointer" @click="navigateTo('/portfolio')">
+                        <div class="aspect-[4/5] overflow-hidden">
+                          <img :src="project.image" :alt="project.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        </div>
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                          <h3 class="text-white text-2xl font-serif mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500" x-text="project.title"></h3>
+                          <p class="text-secondary text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75" x-text="project.location"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="mt-8 text-center md:hidden">
+                <button @click="navigateTo('/portfolio')" class="w-full border border-primary text-primary px-6 py-3 font-medium hover:bg-primary hover:text-white transition-colors">View All Projects</button>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 bg-secondary/20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <div class="flex justify-center text-primary mb-6">
+                <template x-for="i in 5">
+                   <i data-lucide="star" class="w-6 h-6 fill-current mx-1"></i>
+                </template>
+              </div>
+              <h2 class="text-2xl md:text-4xl font-serif italic text-dark mb-8 leading-relaxed">
+                "Kedia Interiors transformed our vision into reality. The team's attention to detail, especially the custom furniture, was outstanding. Highly recommended for anyone looking for premium work in Delhi."
+              </h2>
+              <div>
+                <p class="font-bold text-dark text-lg">Shikha Sharma</p>
+                <p class="text-gray-500 text-sm">Residential Client, Delhi</p>
+              </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 bg-primary text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h2 class="text-3xl md:text-5xl font-serif mb-6">Ready to Design Your Dream Space?</h2>
+              <p class="text-white/80 max-w-2xl mx-auto mb-10 text-lg">
+                Book a free consultation today and let's discuss how we can bring your ideas to life within your budget.
+              </p>
+              <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button @click="navigateTo('/contact')" class="bg-white text-primary hover:bg-gray-100 w-full sm:w-auto px-8 py-4 font-medium transition-colors">
+                  Book Consultation
+                </button>
+                <a href="tel:09899831338" class="border border-white text-white hover:bg-white/10 w-full sm:w-auto px-8 py-4 font-medium transition-colors flex items-center justify-center">
+                  Call: 098998 31338
+                </a>
+              </div>
+            </div>
+        </section>
+      </div>
+
+      <!-- ABOUT VIEW -->
+      <div x-show="currentPath === '/about'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+         <div class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+                <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-6">About Kedia Interiors</h1>
+                <p class="text-gray-600 max-w-3xl text-lg leading-relaxed">
+                  Founded on the principles of integrity, craftsmanship, and personalized design, Kedia Interiors has established itself as a premier interior design firm in Delhi NCR.
+                </p>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
+                  <div>
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1200&auto=format&fit=crop" alt="Office Studio" class="w-full h-auto shadow-xl" />
+                  </div>
+                  <div class="flex flex-col justify-center">
+                    <h2 class="text-3xl font-serif mb-6 text-dark">The Founder's Vision</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                      Led by Nikita, Kedia Interiors was born from a passion to bridge the gap between high-end luxury design and practical, budget-conscious execution. We understand that a home or office is a significant investment, and our goal is to maximize the value you get from every square foot.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                      What sets us apart is our end-to-end capability. We don't just design; we manufacture. Our in-house production unit ensures that the custom furniture we design is built to exact specifications, quality standards, and timelines.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div class="flex items-center space-x-3">
+                        <div class="bg-secondary/30 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-primary"></i></div>
+                        <span class="text-sm font-medium">10+ Years Experience</span>
+                      </div>
+                      <div class="flex items-center space-x-3">
+                        <div class="bg-secondary/30 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-primary"></i></div>
+                        <span class="text-sm font-medium">In-House Manufacturing</span>
+                      </div>
+                      <div class="flex items-center space-x-3">
+                        <div class="bg-secondary/30 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-primary"></i></div>
+                        <span class="text-sm font-medium">Pan-India Execution</span>
+                      </div>
+                      <div class="flex items-center space-x-3">
+                        <div class="bg-secondary/30 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-primary"></i></div>
+                        <span class="text-sm font-medium">4.9 Star Rating</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-light p-12 lg:p-20 text-center mb-20">
+                  <h2 class="text-3xl font-serif mb-8 text-dark">Our Philosophy</h2>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div>
+                      <h3 class="text-xl font-bold mb-4 text-primary">Transparency</h3>
+                      <p class="text-gray-600 text-sm">We provide detailed BOQs (Bill of Quantities) at the start. No hidden costs, no surprises during execution.</p>
+                    </div>
+                    <div>
+                      <h3 class="text-xl font-bold mb-4 text-primary">Customization</h3>
+                      <p class="text-gray-600 text-sm">Every space is unique. We tailor our designs to fit your lifestyle, aesthetic preferences, and functional needs.</p>
+                    </div>
+                    <div>
+                      <h3 class="text-xl font-bold mb-4 text-primary">Quality</h3>
+                      <p class="text-gray-600 text-sm">With our own manufacturing unit, we maintain strict quality control over materials and finishes.</p>
+                    </div>
+                  </div>
+                </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- SERVICES VIEW -->
+      <div x-show="currentPath === '/services'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+         <div class="pt-24 pb-20 bg-light/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                  <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-6">Our Services</h1>
+                  <p class="text-gray-600 text-lg">
+                    We offer a comprehensive suite of interior design and manufacturing services to bring your vision to life.
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <template x-for="service in detailedServices" :key="service.title">
+                      <div class="bg-white border border-gray-100 p-8 hover:shadow-lg transition-shadow duration-300">
+                        <div class="text-primary mb-6">
+                            <i :data-lucide="service.icon" class="w-10 h-10" stroke-width="1"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold text-dark mb-4" x-text="service.title"></h3>
+                        <p class="text-gray-600 mb-6" x-text="service.desc"></p>
+                        <ul class="space-y-2">
+                          <template x-for="item in service.items" :key="item">
+                            <li class="flex items-center text-sm text-gray-500">
+                              <span class="w-1.5 h-1.5 bg-secondary rounded-full mr-2"></span>
+                              <span x-text="item"></span>
+                            </li>
+                          </template>
+                        </ul>
+                      </div>
+                  </template>
+                </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- PORTFOLIO VIEW -->
+      <div x-show="currentPath === '/portfolio'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+         <div class="pt-24 pb-20" x-data="{ filter: 'All' }">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+                <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-8">Our Portfolio</h1>
+                <!-- Filters -->
+                <div class="flex space-x-6 border-b border-gray-200 pb-4 mb-10 overflow-x-auto">
+                    <template x-for="category in ['All', 'Residential', 'Commercial']">
+                        <button 
+                            @click="filter = category"
+                            class="text-sm font-medium uppercase tracking-widest pb-4 -mb-4 transition-colors whitespace-nowrap"
+                            :class="filter === category ? 'text-primary border-b-2 border-primary' : 'text-gray-500 hover:text-dark'"
+                            x-text="category">
+                        </button>
+                    </template>
+                </div>
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <template x-for="project in portfolioProjects">
+                        <div x-show="filter === 'All' || project.category === filter" x-transition:enter="transition ease-out duration-500" class="group cursor-pointer">
+                            <div class="relative aspect-[4/3] overflow-hidden bg-gray-100 mb-4">
+                              <img :src="project.image" :alt="project.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                              <div class="absolute inset-0 bg-dark/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                              <div>
+                                <h3 class="text-xl font-serif font-medium text-dark group-hover:text-primary transition-colors" x-text="project.title"></h3>
+                                <p class="text-sm text-gray-500" x-text="project.location"></p>
+                              </div>
+                              <span class="text-xs font-bold border border-gray-200 px-2 py-1 text-gray-500" x-text="project.category"></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- PROCESS VIEW -->
+      <div x-show="currentPath === '/process'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+         <div class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                  <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-6">How We Work</h1>
+                  <p class="text-gray-600 text-lg">A seamless, transparent journey from concept to handover. We handle everything so you don't have to.</p>
+                </div>
+                <div class="relative">
+                  <!-- Connecting Line -->
+                  <div class="hidden lg:block absolute top-14 left-0 w-full h-0.5 bg-gray-200 -z-10"></div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                      <template x-for="step in processSteps">
+                        <div class="flex flex-col items-center text-center p-6 relative z-10">
+                            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mb-6 shadow-lg shadow-primary/30">
+                              <i :data-lucide="step.icon" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-dark mb-3" x-text="step.title"></h3>
+                            <p class="text-gray-600 text-sm max-w-xs" x-text="step.desc"></p>
+                            <span class="absolute -top-4 -right-4 text-6xl font-serif text-gray-100 -z-10 font-bold opacity-50" x-text="step.number"></span>
+                        </div>
+                      </template>
+                  </div>
+                </div>
+                <!-- Manufacturing Highlight -->
+                <div class="mt-24 bg-dark text-white p-12 lg:p-16 rounded-sm overflow-hidden relative">
+                  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                      <h2 class="text-3xl font-serif font-bold mb-6">Our Manufacturing Advantage</h2>
+                      <p class="text-gray-400 mb-6">Unlike many designers who outsource, Kedia Interiors operates its own state-of-the-art manufacturing unit. This allows us to:</p>
+                      <ul class="space-y-4">
+                        <li class="flex items-center text-gray-300"><span class="w-2 h-2 bg-primary rounded-full mr-3"></span>Ensure superior material quality</li>
+                        <li class="flex items-center text-gray-300"><span class="w-2 h-2 bg-primary rounded-full mr-3"></span>Customize dimensions to the millimeter</li>
+                        <li class="flex items-center text-gray-300"><span class="w-2 h-2 bg-primary rounded-full mr-3"></span>Deliver faster than market standards</li>
+                      </ul>
+                    </div>
+                    <div class="h-64 lg:h-80 bg-gray-800 rounded-sm overflow-hidden">
+                       <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop" alt="Manufacturing Workshop" class="w-full h-full object-cover opacity-80" />
+                    </div>
+                  </div>
+                </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- CONTACT VIEW -->
+      <div x-show="currentPath === '/contact'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+         <div class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                  <!-- Contact Info -->
+                  <div>
+                    <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-8">Get In Touch</h1>
+                    <p class="text-gray-600 mb-10 text-lg">Ready to start your journey? Contact us for a free consultation or visit our studio in Rohini.</p>
+                    <div class="space-y-8 mb-12">
+                      <div class="flex items-start">
+                        <div class="bg-light p-3 rounded-none mr-4 text-primary"><i data-lucide="phone" class="w-6 h-6"></i></div>
+                        <div>
+                          <h3 class="text-lg font-bold text-dark">Phone</h3>
+                          <p class="text-gray-600 mt-1">+91 098998 31338</p>
+                          <p class="text-sm text-gray-500 mt-1">Mon-Sat 10am - 8pm</p>
+                        </div>
+                      </div>
+                      <div class="flex items-start">
+                        <div class="bg-light p-3 rounded-none mr-4 text-primary"><i data-lucide="mail" class="w-6 h-6"></i></div>
+                        <div>
+                          <h3 class="text-lg font-bold text-dark">Email</h3>
+                          <p class="text-gray-600 mt-1">hello@kediainteriors.com</p>
+                          <p class="text-sm text-gray-500 mt-1">We reply within 24 hours</p>
+                        </div>
+                      </div>
+                      <div class="flex items-start">
+                        <div class="bg-light p-3 rounded-none mr-4 text-primary"><i data-lucide="map-pin" class="w-6 h-6"></i></div>
+                        <div>
+                          <h3 class="text-lg font-bold text-dark">Studio Address</h3>
+                          <p class="text-gray-600 mt-1">Sector 7, Rohini<br />New Delhi, Delhi 110085</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="w-full h-64 bg-gray-200 relative">
+                       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14008.114827184297!2d77.110!3d28.704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d013000000000%3A0x0!2sSector+7%2C+Rohini%2C+Delhi!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                  </div>
+                  <!-- Form -->
+                  <div class="bg-white p-8 lg:p-12 shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-serif font-bold text-dark mb-6">Book a Consultation</h2>
+                    <form @submit.prevent="submitForm()" class="space-y-6">
+                      <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                        <input type="text" x-model="formData.name" required class="w-full px-4 py-3 border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Your Full Name">
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                          <input type="tel" x-model="formData.phone" required class="w-full px-4 py-3 border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Mobile Number">
+                        </div>
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                          <input type="email" x-model="formData.email" required class="w-full px-4 py-3 border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Email Address">
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Project Type</label>
+                        <select x-model="formData.type" class="w-full px-4 py-3 border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all bg-white">
+                          <option>Residential Interior</option>
+                          <option>Commercial Interior</option>
+                          <option>Furniture Design</option>
+                          <option>Consultation Only</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tell us about your project</label>
+                        <textarea x-model="formData.message" rows="4" class="w-full px-4 py-3 border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Location, requirements, estimated timeline..."></textarea>
+                      </div>
+                      <button type="submit" :disabled="isSubmitting" class="w-full inline-flex items-center justify-center px-6 py-4 text-lg font-medium transition-colors duration-200 bg-primary text-white hover:bg-opacity-90 disabled:opacity-50">
+                        <span x-show="!isSubmitting">Send Enquiry</span>
+                        <span x-show="isSubmitting" x-cloak class="flex items-center">
+                          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                          Sending...
+                        </span>
+                      </button>
+                      <p class="text-xs text-gray-500 text-center mt-4">We respect your privacy. No spam.</p>
+                    </form>
+                  </div>
+                </div>
+            </div>
+         </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          <div class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold">KEDIA INTERIORS</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Creating timeless, luxury residential and commercial spaces in Delhi NCR. We blend aesthetics with functionality to deliver customized interiors within your budget.</p>
+            <div class="flex space-x-4 pt-2">
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-serif font-medium mb-6">Quick Links</h4>
+            <ul class="space-y-3">
+              <template x-for="link in ['Home', 'About', 'Services', 'Portfolio', 'Process', 'Contact']">
+                <li>
+                  <a href="#" @click.prevent="navigateTo(link === 'Home' ? '/' : '/' + link.toLowerCase())" class="text-gray-400 hover:text-primary transition-colors text-sm" x-text="link"></a>
+                </li>
+              </template>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-serif font-medium mb-6">Our Services</h4>
+            <ul class="space-y-3">
+              <li class="text-gray-400 text-sm">Residential Interiors</li>
+              <li class="text-gray-400 text-sm">Commercial Spaces</li>
+              <li class="text-gray-400 text-sm">Furniture Manufacturing</li>
+              <li class="text-gray-400 text-sm">Modular Kitchens</li>
+              <li class="text-gray-400 text-sm">Turnkey Projects</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-serif font-medium mb-6">Contact Us</h4>
+            <ul class="space-y-4">
+              <li class="flex items-start"><i data-lucide="map-pin" class="w-4.5 h-4.5 mr-3 text-primary mt-0.5"></i><span class="text-gray-400 text-sm">Rohini, Delhi, India - 110085</span></li>
+              <li class="flex items-center"><i data-lucide="phone" class="w-4.5 h-4.5 mr-3 text-primary"></i><span class="text-gray-400 text-sm">+91 098998 31338</span></li>
+              <li class="flex items-center"><i data-lucide="mail" class="w-4.5 h-4.5 mr-3 text-primary"></i><span class="text-gray-400 text-sm">hello@kediainteriors.com</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-500 text-xs">© <span x-text="new Date().getFullYear()"></span> Kedia Interiors. All rights reserved.</p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <span class="text-gray-500 text-xs hover:text-white cursor-pointer">Privacy Policy</span>
+            <span class="text-gray-500 text-xs hover:text-white cursor-pointer">Terms of Service</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('app', () => ({
+                currentPath: window.location.hash ? window.location.hash.substring(1) : '/',
+                isMobileMenuOpen: false,
+                isScrolled: false,
+                isSubmitting: false,
+                
+                // Form Data
+                formData: {
+                    name: '',
+                    phone: '',
+                    email: '',
+                    type: 'Residential Interior',
+                    message: ''
+                },
+
+                navLinks: [
+                    { name: 'Home', path: '/' },
+                    { name: 'About', path: '/about' },
+                    { name: 'Services', path: '/services' },
+                    { name: 'Portfolio', path: '/portfolio' },
+                    { name: 'Process', path: '/process' },
+                    { name: 'Contact', path: '/contact' },
+                ],
+
+                homeServices: [
+                    { title: 'Residential Interiors', icon: 'home' },
+                    { title: 'Commercial Spaces', icon: 'briefcase' },
+                    { title: 'Furniture Manufacturing', icon: 'box' },
+                    { title: 'Space Planning', icon: 'layout-template' },
+                    { title: '2D & 3D Visualization', icon: 'pen-tool' },
+                    { title: 'Turnkey Projects', icon: 'check-circle' }
+                ],
+
+                featuredProjects: [
+                    { title: 'Modern Apartment', location: 'Rohini, Delhi', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop' },
+                    { title: 'The Luxe Villa', location: 'Gurgaon, NCR', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop' },
+                    { title: 'Minimalist Office', location: 'Noida, NCR', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop' }
+                ],
+                
+                portfolioProjects: [
+                    { id: '1', title: 'Modern Minimalist Apartment', category: 'Residential', location: 'Rohini, Delhi', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop' },
+                    { id: '2', title: 'Luxury Villa Renovation', category: 'Residential', location: 'Gurgaon', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop' },
+                    { id: '3', title: 'Tech Startup Office', category: 'Commercial', location: 'Noida', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop' },
+                    { id: '4', title: 'Contemporary Kitchen', category: 'Residential', location: 'Pitampura, Delhi', image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200&auto=format&fit=crop' },
+                    { id: '5', title: 'Boutique Coffee Shop', category: 'Commercial', location: 'South Delhi', image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop' },
+                    { id: '6', title: 'Master Bedroom Suite', category: 'Residential', location: 'Model Town, Delhi', image: 'https://images.unsplash.com/photo-1616594039964-40891a909d99?q=80&w=1200&auto=format&fit=crop' }
+                ],
+                
+                detailedServices: [
+                    { title: 'Residential Interiors', desc: "Creating warm, functional, and luxurious homes tailored to your family's needs.", icon: 'home', items: ['Living Rooms', 'Modular Kitchens', 'Master Bedrooms', 'Kids Rooms', 'Wardrobes'] },
+                    { title: 'Commercial Interiors', desc: "Designing productive and inspiring workspaces, retail stores, and commercial establishments.", icon: 'briefcase', items: ['Corporate Offices', 'Retail Showrooms', 'Cafes & Restaurants', 'Clinics', 'Boutique Studios'] },
+                    { title: 'Furniture Manufacturing', desc: "Bespoke furniture crafted in our own unit to ensure perfect fit and premium quality.", icon: 'box', items: ['Sofas & Armchairs', 'Dining Tables', 'Beds & Headboards', 'Custom Cabinetry', 'Accent Pieces'] },
+                    { title: 'Concept & Planning', desc: "Strategic space planning to optimize flow and functionality before design begins.", icon: 'layout', items: ['Space Optimization', 'Layout Planning', 'Traffic Flow Analysis', 'Structural Changes', 'Vaastu Compliance'] },
+                    { title: 'Project Execution', desc: "End-to-end project management ensuring timely delivery and budget adherence.", icon: 'settings', items: ['Turnkey Solutions', 'Vendor Management', 'Site Supervision', 'Quality Checks', 'Installation'] },
+                    { title: '3D Visualization', desc: "High-quality renderings to help you visualize the final outcome before we start.", icon: 'pen-tool', items: ['3D Modeling', 'Photorealistic Renders', 'Material Selection', 'Lighting Design', 'Virtual Walkthroughs'] }
+                ],
+
+                processSteps: [
+                    { number: '01', title: 'Consultation', desc: 'We meet to understand your vision, requirements, and budget.', icon: 'message-square' },
+                    { number: '02', title: 'Concept', desc: 'Our designers create 2D layouts and 3D visualizations for approval.', icon: 'pen-tool' },
+                    { number: '03', title: 'Budgeting', desc: 'Detailed BOQ tailored to your selected materials and finishes.', icon: 'calculator' },
+                    { number: '04', title: 'Execution', desc: 'Manufacturing and on-site work begins with strict supervision.', icon: 'hammer' },
+                    { number: '05', title: 'Handover', desc: 'Final styling, deep cleaning, and handing over your dream space.', icon: 'key' }
+                ],
+
+                initApp() {
+                    window.addEventListener('scroll', () => {
+                        this.isScrolled = window.scrollY > 20;
+                    });
+                    
+                    window.addEventListener('popstate', () => {
+                        this.currentPath = window.location.hash ? window.location.hash.substring(1) : '/';
+                        this.refreshIcons();
+                    });
+
+                    this.refreshIcons();
+                },
+
+                navigateTo(path) {
+                    this.currentPath = path;
+                    this.isMobileMenuOpen = false;
+                    window.history.pushState(null, '', '#' + path);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    this.refreshIcons();
+                },
+
+                refreshIcons() {
+                    this.$nextTick(() => {
+                        lucide.createIcons();
+                    });
+                },
+
+                async submitForm() {
+                    this.isSubmitting = true;
+                    
+                    // --- CONFIGURATION START ---
+                    // 1. Create a Google Form with: Name, Phone, Email, Project Type, Message
+                    // 2. Get the pre-filled link to find the 'entry.XXXXX' IDs for each field
+                    // 3. Paste the IDs below in the entryMapping object
+                    // 4. Paste the Form Action URL (ends with /formResponse) below
+                    
+                    const GOOGLE_FORM_ACTION_URL = 'YOUR_GOOGLE_FORM_ACTION_URL_HERE'; // e.g. https://docs.google.com/forms/d/e/1FAIpQLSf.../formResponse
+                    
+                    const entryMapping = {
+                        name: 'entry.XXXXX',    // Replace with actual entry ID for Name
+                        phone: 'entry.XXXXX',   // Replace with actual entry ID for Phone
+                        email: 'entry.XXXXX',   // Replace with actual entry ID for Email
+                        type: 'entry.XXXXX',    // Replace with actual entry ID for Project Type
+                        message: 'entry.XXXXX'  // Replace with actual entry ID for Message
+                    };
+                    // --- CONFIGURATION END ---
+
+                    const formBody = new FormData();
+                    formBody.append(entryMapping.name, this.formData.name);
+                    formBody.append(entryMapping.phone, this.formData.phone);
+                    formBody.append(entryMapping.email, this.formData.email);
+                    formBody.append(entryMapping.type, this.formData.type);
+                    formBody.append(entryMapping.message, this.formData.message);
+
+                    try {
+                        if (GOOGLE_FORM_ACTION_URL === 'YOUR_GOOGLE_FORM_ACTION_URL_HERE') {
+                            // Simulation for demo purposes if URL isn't set
+                            await new Promise(resolve => setTimeout(resolve, 1500));
+                            console.log('Form submitted (Simulation):', this.formData);
+                            alert('Thank you! Your enquiry has been sent. (Simulated)');
+                        } else {
+                            // Actual Submission
+                            await fetch(GOOGLE_FORM_ACTION_URL, {
+                                method: 'POST',
+                                mode: 'no-cors', // Essential for Google Forms
+                                body: formBody
+                            });
+                            alert('Thank you! Your enquiry has been sent.');
+                        }
+                        
+                        // Reset Form
+                        this.formData = {
+                            name: '',
+                            phone: '',
+                            email: '',
+                            type: 'Residential Interior',
+                            message: ''
+                        };
+                    } catch (error) {
+                        console.error('Submission Error:', error);
+                        alert('Something went wrong. Please try again or call us directly.');
+                    } finally {
+                        this.isSubmitting = false;
+                    }
+                }
+            }))
+        })
+    </script>
+</body>
+</html>
